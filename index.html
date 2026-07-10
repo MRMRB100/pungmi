@@ -1,0 +1,434 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>풍미상점 | 믿을 수 있는 먹거리</title>
+<meta name="description" content="맛있는 한 끼의 시작, 풍미상점입니다. 고춧가루, 참기름, 들기름, 벌집꿀 — 쿠팡 로켓배송과 스마트스토어에서 만나보세요.">
+<meta name="keywords" content="풍미상점, 고춧가루, 참기름, 들기름, 벌집꿀, 먹거리, 쿠팡 로켓배송, 스마트스토어">
+<meta name="theme-color" content="#FAF9F7">
+<meta property="og:title" content="풍미상점 | 믿을 수 있는 먹거리">
+<meta property="og:description" content="맛있는 한 끼의 시작, 풍미상점입니다.">
+<meta property="og:type" content="website">
+
+<style>
+  :root {
+    --ground:    #FAF9F7;
+    --ground-2:  #F2EFE9;
+    --card:      #FFFFFF;
+    --ink:       #222222;
+    --ink-soft:  #5A554E;
+    --muted:     #8A8279;
+    --hairline:  #E9E3D9;
+    --accent:    #D63A32;
+    --accent-ink:#B72C25;
+    --seal:      #A8281F;
+    --shadow-sm: 0 1px 2px rgba(58, 48, 40, .04), 0 2px 8px rgba(58, 48, 40, .05);
+    --shadow-md: 0 2px 4px rgba(58, 48, 40, .06), 0 8px 20px rgba(58, 48, 40, .07);
+    --shadow-accent: 0 2px 6px rgba(214, 58, 50, .18), 0 10px 24px rgba(214, 58, 50, .20);
+
+    --sans: "Pretendard", "Pretendard Variable", -apple-system, "Apple SD Gothic Neo",
+            "Malgun Gothic", "맑은 고딕", "Noto Sans KR", system-ui, sans-serif;
+    --serif: "Nanum Myeongjo", "Apple SD Gothic Neo", "Batang", "바탕", serif;
+
+    --radius: 16px;
+    --col: 440px;
+  }
+
+  /* 브랜드 페이지는 방문자의 OS 테마와 무관하게 화이트톤을 유지한다. */
+  :root, :root[data-theme="dark"], :root[data-theme="light"] { color-scheme: light; }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  /* 아주 옅은 베이지 그라데이션 — 상단만, 배경은 단순하게 유지 */
+  .page {
+    position: relative;
+    min-height: 100dvh;
+    padding: 0 20px calc(40px + env(safe-area-inset-bottom, 0px));
+    background:
+      radial-gradient(120% 60% at 50% 0%, var(--ground-2) 0%, transparent 62%);
+  }
+
+  .shell {
+    max-width: var(--col);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ─── 프로필 ─── */
+
+  .profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding-top: 34px;
+    text-align: center;
+  }
+
+  .seal {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    display: block;
+    box-shadow: var(--shadow-md);
+  }
+
+  .seal-text {
+    font-family: var(--serif);
+    font-weight: 700;
+    fill: #FFFFFF;
+    letter-spacing: .04em;
+  }
+
+  .brand-name {
+    margin: 0;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -.015em;
+    line-height: 1.2;
+  }
+
+  .verified {
+    display: inline-block;
+    vertical-align: 3px;
+    margin-left: 5px;
+    width: 17px;
+    height: 17px;
+  }
+
+  .slogan {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    text-wrap: balance;
+  }
+
+  /* ─── 소개 ─── */
+
+  .intro {
+    margin-top: 20px;
+    padding: 18px 24px;
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+  }
+
+  .intro-lead {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    color: var(--accent-ink);
+  }
+
+  .intro-body {
+    margin: 12px 0 0;
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    text-wrap: balance;
+  }
+
+  /* ─── 판매 채널 스트립 ─── */
+
+  .channels {
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    max-width: 100%;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    letter-spacing: -.01em;
+  }
+
+  .chip svg { flex: none; }
+
+  .chip-sep {
+    margin: 0 3px;
+    color: var(--muted);
+    opacity: .5;
+  }
+
+  /* ─── 버튼 ─── */
+
+  .links {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 62px;
+    padding: 16px 52px;
+    border-radius: var(--radius);
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-sm);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -.015em;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .18s cubic-bezier(.2, .7, .3, 1),
+                box-shadow .18s ease,
+                border-color .18s ease;
+  }
+
+  .btn-label { line-height: 1.3; }
+
+  .btn-note {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+
+  /* 아이콘·셰브런은 흐름에서 빼야 라벨 길이와 무관하게 세로줄이 맞고
+     라벨이 버튼의 진짜 중앙에 온다. */
+  .btn-icon {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  /* 우측 셰브런 — 텍스트 가운데 정렬을 방해하지 않도록 절대 배치 */
+  .btn-go {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    opacity: .5;
+    transition: opacity .18s ease, transform .18s ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: color-mix(in srgb, var(--hairline) 60%, var(--muted));
+  }
+  .btn:hover .btn-go { opacity: .85; transform: translateY(-50%) translateX(2px); }
+  .btn:active { transform: translateY(0) scale(.988); }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* Primary — 로켓배송 하나에만 채도를 쓴다 */
+  .btn.primary {
+    background: var(--accent);
+    border-color: transparent;
+    color: #FFFFFF;
+    box-shadow: var(--shadow-accent);
+  }
+  .btn.primary .btn-note { color: rgba(255, 255, 255, .78); }
+  .btn.primary .btn-go   { color: #FFFFFF; opacity: .7; }
+  .btn.primary:hover     { border-color: transparent; }
+
+  .btn.primary .btn-icon { color: #FFFFFF; }
+
+  /* ─── 푸터 ─── */
+
+  .foot {
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px solid var(--hairline);
+    text-align: center;
+  }
+
+  .foot-mark {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .22em;
+    color: var(--ink-soft);
+  }
+
+  .foot-note {
+    margin: 8px 0 0;
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.7;
+    color: var(--muted);
+    letter-spacing: -.005em;
+  }
+
+  /* ─── 진입 모션 — 은은한 순차 페이드업, 한 번만 ─── */
+
+  .rise {
+    opacity: 0;
+    transform: translateY(10px);
+    animation: rise .5s cubic-bezier(.2, .7, .3, 1) forwards;
+    animation-delay: var(--d, 0ms);
+  }
+
+  @keyframes rise {
+    to { opacity: 1; transform: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rise { animation: none; opacity: 1; transform: none; }
+    .btn  { transition: none; }
+    .btn:hover, .btn:active { transform: none; }
+  }
+
+  /* 좁은 화면 */
+  @media (max-width: 380px) {
+    .btn { padding-left: 46px; padding-right: 46px; font-size: 15.5px; }
+    .btn-icon { left: 16px; }
+    .btn-go { right: 15px; }
+    .chip { padding: 8px 12px; font-size: 11.5px; }
+  }
+</style>
+
+<div class="page">
+  <main class="shell">
+
+    <!-- 프로필 -->
+    <header class="profile">
+      <svg class="seal rise" style="--d:0ms" viewBox="0 0 120 120" role="img" aria-label="풍미상점 브랜드 마크">
+        <circle cx="60" cy="60" r="60" fill="var(--seal)"></circle>
+        <circle cx="60" cy="60" r="53.5" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.25"></circle>
+        <text class="seal-text" x="60" y="50" font-size="30" text-anchor="middle">풍미</text>
+        <text class="seal-text" x="60" y="86" font-size="30" text-anchor="middle">상점</text>
+      </svg>
+
+      <h1 class="brand-name rise" style="--d:70ms">
+        풍미상점<svg class="verified" viewBox="0 0 24 24" aria-label="공식 계정" role="img">
+          <path fill="var(--accent)" d="M12 1.6l2.6 2.05 3.3-.2.86 3.2 2.74 1.85-1.3 3.05 1.3 3.05-2.74 1.85-.86 3.2-3.3-.2L12 22.4l-2.6-2.05-3.3.2-.86-3.2-2.74-1.85 1.3-3.05-1.3-3.05L5.24 6.65l.86-3.2 3.3.2z"></path>
+          <path fill="#fff" d="M10.9 15.35l-3.05-3.05 1.32-1.32 1.73 1.73 4.03-4.02 1.32 1.32z"></path>
+        </svg>
+      </h1>
+
+      <p class="slogan rise" style="--d:120ms">
+        맛있는 한 끼의 시작,<br>풍미상점입니다.
+      </p>
+    </header>
+
+    <!-- 소개 -->
+    <section class="intro rise" style="--d:170ms" aria-label="브랜드 소개">
+      <p class="intro-lead">🌶 믿을 수 있는 먹거리</p>
+      <p class="intro-body">
+        정직한 원재료로<br>매일 먹는 식탁을 더욱 건강하게.
+      </p>
+    </section>
+
+    <!-- 판매 채널 -->
+    <div class="channels rise" style="--d:210ms">
+      <span class="chip">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 13l4 4L19 7" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        쿠팡 로켓배송<span class="chip-sep">·</span>스마트스토어 정식 판매
+      </span>
+    </div>
+
+    <!-- 링크 -->
+    <nav class="links" aria-label="풍미상점 판매 채널 및 문의">
+
+      <a class="btn primary rise" style="--d:260ms"
+         href="https://shop.coupang.com/A01331652" target="_blank" rel="noopener">
+        <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2.5c3.4 2.4 5.2 5.9 5.2 9.7 0 1.5-.25 2.8-.6 3.9H7.4c-.35-1.1-.6-2.4-.6-3.9 0-3.8 1.8-7.3 5.2-9.7z"
+                stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+          <circle cx="12" cy="10.3" r="2.1" stroke="currentColor" stroke-width="1.7"></circle>
+          <path d="M7.4 16.1L5 18.6l2.6.5.6 2.4 2.2-2.4M16.6 16.1L19 18.6l-2.6.5-.6 2.4-2.2-2.4"
+                stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="btn-label">쿠팡 로켓배송<span class="btn-note">전체 상품 보기 · 내일 아침 도착</span></span>
+        <svg class="btn-go" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </a>
+
+      <a class="btn rise" style="--d:310ms"
+         href="https://smartstore.naver.com/honeycomintl" target="_blank" rel="noopener">
+        <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3.6" y="3.6" width="16.8" height="16.8" rx="4.4" stroke="#12B45B" stroke-width="1.7"></rect>
+          <path d="M9 16V8l6 8V8" stroke="#12B45B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="btn-label">스마트스토어<span class="btn-note">네이버페이 · 포인트 적립</span></span>
+        <svg class="btn-go" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </a>
+
+      <a class="btn rise" style="--d:360ms"
+         href="https://instagram.com/pungmi_market" target="_blank" rel="noopener">
+        <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5" stroke="var(--ink-soft)" stroke-width="1.7"></rect>
+          <circle cx="12" cy="12" r="4" stroke="var(--ink-soft)" stroke-width="1.7"></circle>
+          <circle cx="16.9" cy="7.1" r="1.15" fill="var(--ink-soft)"></circle>
+        </svg>
+        <span class="btn-label">Instagram<span class="btn-note">레시피와 신상품 소식</span></span>
+        <svg class="btn-go" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </a>
+
+      <a class="btn rise" style="--d:410ms"
+         href="https://ig.me/m/pungmi_market" target="_blank" rel="noopener">
+        <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3.9c4.6 0 8.1 3.2 8.1 7.4S16.6 18.7 12 18.7c-.85 0-1.67-.1-2.43-.3l-3.9 1.7.72-3.3C4.72 15.5 3.9 13.6 3.9 11.3 3.9 7.1 7.4 3.9 12 3.9z"
+                stroke="var(--ink-soft)" stroke-width="1.7" stroke-linejoin="round"></path>
+          <path d="M8.2 12.5l2.6-2.7 1.9 1.5 2.4-1.9-2.5 2.7-1.9-1.5z"
+                fill="var(--ink-soft)"></path>
+        </svg>
+        <span class="btn-label">문의하기<span class="btn-note">인스타그램 DM으로 답변드립니다</span></span>
+        <svg class="btn-go" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </a>
+
+    </nav>
+
+    <footer class="foot rise" style="--d:460ms">
+      <p class="foot-mark">풍미상점</p>
+      <p class="foot-note">
+        맛있는 한 끼의 시작<br>
+        © 2026 풍미상점 · 문의는 인스타그램 DM으로
+      </p>
+    </footer>
+
+  </main>
+</div>
